@@ -60,7 +60,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 <h1>Keep your calendar full of<br><span>high-ticket projects.</span></h1>
 <p class="intro">Learn how to keep your crews working and your calendar filled with <strong>qualified, high-ticket estimates</strong> without relying on referrals, buying shared leads or wasting thousands on ads.</p>
 <div class="event-strip">
-<div class="event-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><div><strong data-event-date>Tuesday, Dec 22</strong><span data-event-time>7:00 PM Eastern · Proposed</span></div></div>
+<div class="event-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><div><strong data-event-date>Tuesday, Dec. 22</strong><span data-event-time>6:00 PM EST</span></div></div>
 <div class="event-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><div><strong>60 minutes</strong><span>Live training + Q&A</span></div></div>
 <div class="event-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><div><strong>Google Meet</strong><span>Join from anywhere</span></div></div>
 </div>
@@ -101,7 +101,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div>
 <span class="eyebrow" id="success-label">Registration complete</span><h2 id="success-title">You're registered.</h2>
 <p id="success-copy">Your registration has been received. Look out for event details and joining instructions by email.</p>
-<div class="success-meta"><strong>The Contractor Growth Masterclass</strong><span data-event-date>Tuesday, Dec 22</span><span data-event-time>7:00 PM Eastern · Proposed</span><span>Live on Google Meet</span></div>
+<div class="success-meta"><strong>The Contractor Growth Masterclass</strong><span data-event-date>Tuesday, Dec. 22</span><span data-event-time>6:00 PM EST</span><span>Live on Google Meet</span></div>
 <a id="calendar-add" class="btn full ghost" hidden target="_blank" rel="noopener">Add to Google Calendar ↗</a>
 <button class="back" type="button" id="reset-preview" hidden>Try another preview registration</button>
 </div></div>
@@ -156,9 +156,9 @@ function makeCards(key,items,n){items.forEach(function(item){var button=document
 makeCards('trade',trades,1);makeCards('revenue',revenues,2);
 $('back').addEventListener('click',function(){if(!advancing&&!busy&&step>1)showStep(step-1)});
 showStep(1,false);
-function dateText(start){var d=new Date(start);return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'}).format(d)}
+function dateText(start){var d=new Date(start);return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'}).format(d).replace(/\bDec\b/,'Dec.')}
 function timeText(start){return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(start))}
-function syncEvent(data){config=data;if(data.start&&Number.isFinite(Date.parse(data.start))){document.querySelectorAll('[data-event-date]').forEach(function(el){el.textContent=dateText(data.start)});document.querySelectorAll('[data-event-time]').forEach(function(el){el.textContent=timeText(data.start)+(data.open?'':' · Proposed')});}open=data.open===true&&!preview;status.hidden=open;if(!open){status.textContent='Preview · Registration is not open yet. Try the form without sending your information.';}}
+function syncEvent(data){config=data;if(data.start&&Number.isFinite(Date.parse(data.start))){document.querySelectorAll('[data-event-date]').forEach(function(el){el.textContent=dateText(data.start)});document.querySelectorAll('[data-event-time]').forEach(function(el){el.textContent=timeText(data.start)});}open=data.open===true&&!preview;status.hidden=open;if(!open){status.textContent='Preview · Registration is not open yet. Try the form without sending your information.';}}
 if(!preview){fetch('/api/register',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(syncEvent).catch(function(){});}
 function showSuccess(demo){
  $('form-shell').hidden=true;$('success').hidden=false;$('success').focus({preventScroll:true});
