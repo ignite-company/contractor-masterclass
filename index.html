@@ -92,7 +92,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 <div id="form-shell">
 <div class="reg-header"><button class="ios-back" type="button" id="back" disabled aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="step-caption" id="step-caption">Step 1 of 3</span><span class="free">FREE TO JOIN</span></div>
 <div class="progress" aria-hidden="true"><span class="done"></span><span id="progress-two"></span><span id="progress-three"></span></div>
-<div id="registration-status" class="status" role="status">Preview · Registration is not open yet. Try the form without sending your information.</div>
+<div id="registration-status" class="status" role="status" hidden></div>
 <form id="registration-form" novalidate>
 <div id="step-one" class="question-screen">
 <h2 class="question-title" id="trade-heading" tabindex="-1">What type of projects do you specialize in?</h2>
@@ -113,7 +113,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 <div class="field"><label for="phone">Phone number <span style="font-weight:400;color:#777">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" maxlength="30"></div>
 </div><label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive email updates and reminders about this masterclass from Ignite Co. I can unsubscribe at any time. No automated text marketing consent is requested.</span></label>
 <div class="hp" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<button type="submit" class="btn full" id="submit">Reserve my free seat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<p id="preview-note" class="privacy" style="margin:0 0 12px!important">Demo signup only. Your information will not be sent or saved.</p><button type="submit" class="btn full" id="submit">Reserve my free seat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 </div>
 <p class="error" id="form-error" role="alert" hidden></p>
 </form>
@@ -249,13 +249,14 @@ $('back').addEventListener('click',function(){if(!advancing&&!busy&&step>1)showS
 showStep(1,false);
 function dateText(start){var d=new Date(start);return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'}).format(d).replace(/\bDec\b/,'Dec.')}
 function timeText(start){return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(start))}
-function syncEvent(data){config=data;if(data.start&&Number.isFinite(Date.parse(data.start))){document.querySelectorAll('[data-event-date]').forEach(function(el){el.textContent=dateText(data.start)});document.querySelectorAll('[data-event-time]').forEach(function(el){el.textContent=timeText(data.start)});}open=data.open===true&&!preview;status.hidden=open;if(!open){status.textContent='Preview · Registration is not open yet. Try the form without sending your information.';}}
+function updatePreviewNote(){ $('preview-note').hidden=open; }
+function syncEvent(data){config=data;if(data.start&&Number.isFinite(Date.parse(data.start))){document.querySelectorAll('[data-event-date]').forEach(function(el){el.textContent=dateText(data.start)});document.querySelectorAll('[data-event-time]').forEach(function(el){el.textContent=timeText(data.start)});}open=data.open===true&&!preview;status.hidden=true;updatePreviewNote();}
 if(!preview){fetch('/api/register',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(syncEvent).catch(function(){});}
 function showSuccess(demo){
  $('form-shell').hidden=true;$('success').hidden=false;$('success').focus({preventScroll:true});
  $('success-label').textContent=demo?'Preview complete':'Registration complete';
  $('success-title').textContent=demo?'Your preview is complete.':"You're registered.";
- $('success-copy').textContent=demo?'This is a demonstration of the confirmation screen. No information was sent or saved.':'Your registration has been received. Look out for event details and joining instructions by email.';
+ $('success-copy').textContent=demo?'Your walkthrough is complete. No information was sent or saved.':'Your registration has been received. Look out for event details and joining instructions by email.';
  $('reset-preview').hidden=!demo;
  var add=$('calendar-add');add.hidden=true;
  if(!demo&&config&&config.start&&config.end){
