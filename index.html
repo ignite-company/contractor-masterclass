@@ -182,10 +182,18 @@ body.registration-complete .masterclass-availability{display:none!important}
 @media(max-width:760px){.masterclass-countdown{margin-bottom:15px;padding:8px 12px 9px}.countdown-units{gap:6px}.countdown-unit{min-width:41px}.countdown-unit strong{min-width:41px}.masterclass-availability{margin-bottom:11px}}
 @media(prefers-reduced-motion:reduce){.masterclass-availability .availability-dot{animation:none}}
 
+
+/* Match the main Ignite funnel's header proof signal on the light theme. */
+.masterclass-top-proof{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#696971;font-size:14px;font-weight:650;line-height:1.2}
+.masterclass-top-proof>span{color:#e9a91d;letter-spacing:1px;font-size:17px}
+@media(max-width:760px){.masterclass-top-proof{gap:5px;font-size:11px}.masterclass-top-proof>span{font-size:13px}}
+@media(max-width:390px){.masterclass-top-proof{font-size:10px}.masterclass-top-proof>span{font-size:12px}}
+body.registration-complete .masterclass-top-proof{display:none}
+
 </style>
 </head>
 <body>
-<header class="header"><div class="wrap nav"><a class="brand header-logo" href="#" aria-label="Ignite Co."><img src="https://assets.cdn.filesafe.space/bF1dT8IAVuvat84LkAVe/media/6a03b7c8f90b5bc73b099791.png" alt="Ignite Co." width="50" height="50" decoding="async" fetchpriority="high"></a><nav class="navlinks" aria-label="Main"><a href="#learn">What you'll learn</a><a href="#host">Your host</a><a class="btn small" href="#register">Reserve my seat <span aria-hidden="true">↗</span></a></nav></div></header>
+<header class="header"><div class="wrap nav"><a class="brand header-logo" href="#" aria-label="Ignite Co."><img src="https://assets.cdn.filesafe.space/bF1dT8IAVuvat84LkAVe/media/6a03b7c8f90b5bc73b099791.png" alt="Ignite Co." width="50" height="50" decoding="async" fetchpriority="high"></a><div class="masterclass-top-proof"><span aria-hidden="true">★★★★★</span> $1M in Project Revenue</div></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
