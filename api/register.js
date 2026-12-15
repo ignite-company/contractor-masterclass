@@ -1,5 +1,6 @@
 'use strict';
 const { randomUUID } = require('node:crypto');
+const DEFAULT_REGISTRATION_WEBHOOK = "https://services.leadconnectorhq.com/hooks/bF1dT8IAVuvat84LkAVe/webhook-trigger/5c267609-76c0-4279-8df3-753f6bef5d5b";
 const trades = new Set(['Interior remodeling','Roofing & siding','Decks, patios & outdoor living','Epoxy, concrete & flooring','HVAC, plumbing & electrical','General contracting','Other home services']);
 const revenues = new Set(['Under $10,000','$10,000 – $19,999','$20,000 – $49,999','$50,000 – $99,999','$100,000+']);
 const clean = (v,n) => typeof v === 'string' ? v.trim().slice(0,n) : '';
@@ -10,8 +11,8 @@ function eventConfig(){
  const start=valid?new Date(ts).toISOString():null;
  const end=valid?new Date(ts+60*60*1000).toISOString():null;
  let webhook;
- try { const u=new URL(process.env.MASTERCLASS_REGISTRATION_WEBHOOK||''); if(u.protocol==='https:'&&!u.username&&!u.password) webhook=u.href; } catch {}
- const open=valid&&ts>Date.now()&&process.env.MASTERCLASS_REGISTRATION_OPEN==='true'&&!!webhook&&!!process.env.MASTERCLASS_START;
+ try { const u=new URL(process.env.MASTERCLASS_REGISTRATION_WEBHOOK||DEFAULT_REGISTRATION_WEBHOOK); if(u.protocol==='https:'&&!u.username&&!u.password) webhook=u.href; } catch {}
+ const open=valid&&ts>Date.now()&&process.env.MASTERCLASS_REGISTRATION_OPEN!=='false'&&!!webhook;
  return {start,end,open,webhook};
 }
 function send(res,status,body){res.status(status);res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');return res.json(body)}
