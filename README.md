@@ -7,10 +7,10 @@ Open index.html in a browser, or deploy to Vercel and visit /?preview=1. Preview
 
 ## Activate a real masterclass
 1. Import ignite-company/contractor-masterclass into Vercel as an Other framework project (no build command).
-2. Confirm the event date and time. The displayed draft is Tuesday, December 22, 2026 at 7 PM Eastern, not a booked event.
+2. Confirm the event date and time. The selected date is Tuesday, December 22, 2026 at 6 PM EST; the actual Meet event still needs to be created.
 3. Create the Google Meet event and set up a dedicated GoHighLevel incoming-webhook workflow for this masterclass. Save/upsert the contact by email and register them for the event; deduplicate repeated registrations and send the event confirmation email containing the Meet joining link. Configure reminder emails; do not send automated SMS without separately obtaining appropriate consent.
 4. Set these Vercel environment variables server-side:
-   - MASTERCLASS_START: confirmed event start as ISO 8601 with timezone offset (e.g. 2026-12-22T19:00:00-05:00).
+   - MASTERCLASS_START: confirmed event start as ISO 8601 with timezone offset (e.g. 2026-12-22T18:00:00-05:00).
    - MASTERCLASS_REGISTRATION_WEBHOOK: HTTPS URL of the dedicated registration workflow. Do not use the existing estimate funnel webhook or expose this URL to the browser.
    - MASTERCLASS_REGISTRATION_OPEN: true only when the event and workflow are ready.
 5. Verify the real registration, persistence, confirmation email, reminder timing, calendar add link and deduplication with a controlled test before running ads.
