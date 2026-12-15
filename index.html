@@ -162,6 +162,26 @@ body.registration-complete .preclass-note{margin-top:12px}
 .vsl-start-caption span{font-size:12px;color:#f8d8dc;font-weight:650}
 .vsl-start-circle svg{margin-left:0;width:28px;height:28px}
 
+
+/* Masterclass countdown and manually managed seat availability. */
+.masterclass-countdown{width:fit-content;max-width:100%;margin:0 auto 19px;padding:10px 15px 11px;border-radius:16px;background:#f7f7f9;border:1px solid #eaeaec;text-align:center}
+.countdown-heading{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:10px;line-height:1.4;color:#777780}
+.countdown-heading>span{font-weight:750;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.countdown-heading strong{font-weight:650;color:#45454c}
+.countdown-units{display:flex;align-items:flex-start;justify-content:center;gap:9px;margin-top:8px}
+.countdown-unit{display:grid;gap:4px;justify-items:center;min-width:44px}
+.countdown-unit strong{display:grid;place-items:center;font-size:clamp(23px,4vw,29px);line-height:1;font-weight:820;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:44px;color:#17171b}
+.countdown-unit>span{font-size:9px;color:#777780;text-transform:uppercase;font-weight:650;letter-spacing:.07em}
+.countdown-colon{font-weight:700;font-size:21px;line-height:1;color:#a6a6ae}
+#countdown-ended{font-size:12px;font-weight:650;color:#606068;display:block;margin-top:6px}
+.masterclass-availability{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;min-height:29px;box-sizing:border-box;margin:0 auto 13px;padding:4px 11px;border:1px solid #f0c8cd;border-radius:999px;background:#fff4f5;color:#b52234;font-size:clamp(11px,2.9vw,13px);line-height:1.4;text-align:center}
+.masterclass-availability .availability-badge{display:inline-flex;align-items:center;gap:6px;flex:none;padding:2px 7px;border-radius:999px;background:#e5f6eb;color:#21633e;font-size:9px;font-weight:750;letter-spacing:.025em;white-space:nowrap}
+.masterclass-availability .availability-dot{width:6px;height:6px;flex:none;border-radius:50%;background:#29a45d;animation:masterclass-availability-pulse 2s ease-out infinite}
+@keyframes masterclass-availability-pulse{0%{box-shadow:0 0 0 0 #29a45d66}75%,100%{box-shadow:0 0 0 5px #29a45d00}}
+body.registration-complete .masterclass-availability{display:none!important}
+@media(max-width:760px){.masterclass-countdown{margin-bottom:15px;padding:8px 12px 9px}.countdown-units{gap:6px}.countdown-unit{min-width:41px}.countdown-unit strong{min-width:41px}.masterclass-availability{margin-bottom:11px}}
+@media(prefers-reduced-motion:reduce){.masterclass-availability .availability-dot{animation:none}}
+
 </style>
 </head>
 <body>
@@ -169,6 +189,10 @@ body.registration-complete .preclass-note{margin-top:12px}
 <main>
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
+<div class="masterclass-countdown" id="masterclass-countdown" aria-label="Countdown to the masterclass">
+<div class="countdown-heading"><span>We go live in</span><strong>Tuesday, Dec. 22 · 6:00 PM Eastern</strong></div>
+<div class="countdown-units" role="timer" aria-label="Time until the masterclass"><div class="countdown-unit"><strong id="countdown-days">00</strong><span>Days</span></div><span class="countdown-colon" aria-hidden="true">:</span><div class="countdown-unit"><strong id="countdown-hours">00</strong><span>Hours</span></div><span class="countdown-colon" aria-hidden="true">:</span><div class="countdown-unit"><strong id="countdown-minutes">00</strong><span>Minutes</span></div><span class="countdown-colon" aria-hidden="true">:</span><div class="countdown-unit"><strong id="countdown-seconds">00</strong><span>Seconds</span></div></div><span id="countdown-ended" hidden>The scheduled masterclass time has arrived.</span>
+</div>
 <div class="tagline"><span class="live-pill">Free live masterclass</span><span class="hero-audience">For established contractors</span></div>
 <h1>Keep your calendar full of<br><span>high-ticket projects in 2027.</span></h1>
 <p class="intro">Learn how to keep your crews working and your calendar filled with <strong>qualified, high-ticket estimates</strong> without relying on referrals, buying shared leads or wasting thousands on ads.</p>
@@ -179,6 +203,7 @@ body.registration-complete .preclass-note{margin-top:12px}
 </div>
 <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 3 3 7-7"/></svg>Built for owners</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 3 3 7-7"/></svg>Real acquisition strategy</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 3 3 7-7"/></svg>No cost to attend</li></ul>
 </div>
+<div class="masterclass-availability" id="masterclass-availability"><span class="availability-badge"><span class="availability-dot" aria-hidden="true"></span>Live event</span><span><strong>23 contractor spots remaining</strong></span></div>
 <div class="reg" id="register">
 <div id="form-shell">
 <div class="reg-header"><button class="ios-back" type="button" id="back" disabled aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="step-caption" id="step-caption">Step 1 of 3</span><span class="free">FREE TO JOIN</span></div>
@@ -356,6 +381,15 @@ showStep(1,false);
 function dateText(start){var d=new Date(start);return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'}).format(d).replace(/\bDec\b/,'Dec.')}
 function timeText(start){return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(start))}
 function updatePreviewNote(){ $('preview-note').hidden=open; }
+var countdownTarget=Date.parse('2026-12-22T18:00:00-05:00'),countdownTimer;
+function updateCountdown(){
+ var ms=countdownTarget-Date.now(),total=Math.max(0,Math.ceil(ms/1000));
+ var values=[Math.floor(total/86400),Math.floor(total/3600)%24,Math.floor(total/60)%60,total%60];
+ ['days','hours','minutes','seconds'].forEach(function(unit,i){$('countdown-'+unit).textContent=String(values[i]).padStart(2,'0')});
+ $('countdown-ended').hidden=ms>0;
+ $('masterclass-availability').hidden=ms<=0;
+}
+updateCountdown();countdownTimer=window.setInterval(updateCountdown,1000);
 function syncEvent(data){config=data;if(data.start&&Number.isFinite(Date.parse(data.start))){document.querySelectorAll('[data-event-date]').forEach(function(el){el.textContent=dateText(data.start)});document.querySelectorAll('[data-event-time]').forEach(function(el){el.textContent=timeText(data.start)});}open=data.open===true&&!preview;status.hidden=true;updatePreviewNote();}
 if(!preview){fetch('/api/register',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(syncEvent).catch(function(){});}
 var vsl=$('masterclass-vsl'),vslStart=$('vsl-start'),vslCaption=$('vsl-start-caption'),vslAudioStarted=false,vslGeneration=0;
