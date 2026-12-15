@@ -71,6 +71,54 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 .lightbox-stage{height:min(67dvh,640px);overflow:auto;display:grid;place-items:center;background:#f5f5f7;border-radius:14px;margin:13px 0}.lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}.lightbox-stage.zoomed{display:block}.lightbox-stage.zoomed img{width:160%;max-width:none;max-height:none;height:auto;min-height:100%;object-fit:contain}
 @media(max-width:760px){.masterclass-proof{padding:35px 0 24px}.masterclass-clients{padding:27px 0 20px}.proof-head{display:block;margin-bottom:15px}.proof-head h2{font-size:31px}.proof-head p{font-size:13px}.proof-controls{margin-top:14px;justify-content:flex-end}.proof-set{gap:10px;padding-right:10px}.proof-image{width:76vw;height:59vw;border-radius:17px}.client-logo{width:124px;height:78px;padding:9px}.masterclass-lightbox{padding:10px}.lightbox-top>div{gap:4px}.lightbox-top button,.lightbox-top a{padding:7px;font-size:11px}.lightbox-stage{height:60dvh}}
 
+
+/* Dedicated post-registration screen and pre-event video. */
+body.registration-complete .hero-copy,body.registration-complete main>.trade-strip,body.registration-complete main>section:not(.hero),body.registration-complete .mobile-cta,body.registration-complete .navlinks{display:none!important}
+body.registration-complete .hero{border:0;background:#f7f7f9}
+body.registration-complete .hero-grid{padding:42px 0 52px}
+body.registration-complete .reg{width:min(100%,830px);padding:36px 38px 32px;box-shadow:0 15px 60px #17171f09}
+.confirmation-intro{text-align:center;max-width:630px;margin:0 auto 26px}
+.confirmation-intro .success-icon{width:59px;height:59px;margin:0 auto 17px;background:#e9f7ee;color:#2f8553}
+.confirmation-intro .success-icon svg{width:30px;height:30px}
+.reg .confirmation-intro h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.06em;line-height:1.04;margin:12px 0}
+.reg .confirmation-intro p{font-size:15px;line-height:1.55;text-wrap:balance;margin:0;color:#74747b}
+.confirmed-event{display:flex;gap:14px;align-items:center;text-align:left;padding:17px 18px;background:#f5f5f7;border:1px solid #e8e8ed;border-radius:18px}
+.confirmed-event-icon{width:43px;height:43px;display:grid;place-items:center;background:white;border:1px solid #e6e6eb;border-radius:13px;flex:none;color:var(--red)}
+.confirmed-event-icon svg{width:23px;height:23px}
+.confirmed-event-details{flex:1;min-width:0;display:grid;gap:2px}
+.confirmed-event-details strong{font-size:14px;letter-spacing:-.02em;color:#151517}
+.confirmed-event-details>span{font-size:12px;color:#71717a;line-height:1.4}
+.confirmed-event #calendar-add{flex:none;min-height:40px;font-size:12px;padding:8px 13px;gap:7px;border-radius:12px;background:#fff;border-color:#dfdfe4}
+.confirmed-event #calendar-add svg{width:14px;height:14px}
+.preclass-info{text-align:left;margin:30px 0 27px}
+.preclass-kicker{font-size:11px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:6px}
+.preclass-dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%}
+.preclass-info h3,.preclass-watch h3{font-size:clamp(25px,3.5vw,33px);letter-spacing:-.045em;line-height:1.14;margin:10px 0}
+.reg .preclass-info p,.reg .preclass-watch p{font-size:14px;color:#71717a;line-height:1.55;margin:0 0 16px}
+.preclass-topics{display:grid;gap:11px;margin:16px 0 0}
+.preclass-topics>div{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.45;color:#303037}
+.topic-check{width:21px;height:21px;border-radius:50%;background:#edf7ef;color:#388655;flex:none;display:grid;place-items:center;margin-top:1px}
+.topic-check svg{width:13px;height:13px}
+.preclass-watch{text-align:center;border-top:1px solid #ebebef;padding-top:27px}
+.watch-label{display:flex;justify-content:center}
+.watch-pill{display:inline-flex;align-items:center;gap:6px;background:#fff0f2;color:var(--red);border-radius:999px;font-size:11px;font-weight:800;padding:6px 10px;letter-spacing:.025em}
+.watch-pill svg{width:13px;height:13px}
+.preclass-watch>p{max-width:540px;margin:0 auto 17px!important;text-wrap:balance}
+.vsl-frame{position:relative;aspect-ratio:16/9;border-radius:18px;background:#18181c;overflow:hidden;border:1px solid #29292e}
+.vsl-placeholder{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;padding:20px;color:white;background:radial-gradient(ellipse at 50% 42%,#54262c 0%,#272025 42%,#18181c 75%);position:relative}
+.vsl-art{display:flex;align-items:center;gap:7px;position:absolute;left:18px;top:16px;opacity:.92}
+.vsl-art img{width:30px;height:30px;object-fit:contain}.vsl-art span{font-size:9px;letter-spacing:.1em;font-weight:750;color:#c5c5cc}
+.vsl-play-symbol{width:75px;height:75px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;box-shadow:0 10px 30px #c5293650;border:1px solid #f56774}
+.vsl-play-symbol svg{width:30px;height:30px;margin-left:3px}
+.vsl-placeholder-copy{display:grid;gap:5px}
+.vsl-placeholder-copy strong{font-size:clamp(15px,2.5vw,25px);letter-spacing:-.035em}
+.vsl-placeholder-copy span{font-size:12px;color:#c1bcc2}
+.vsl-frame video{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.reg .vsl-error{color:#fff!important;position:absolute;bottom:10px;left:10px;right:10px;background:#a51e27;padding:6px;border-radius:7px}
+.preclass-note{display:flex;align-items:center;text-align:left;gap:10px;background:#f5f5f7;border-radius:13px;padding:13px;margin-top:17px;color:#71717a;font-size:12px;line-height:1.5}
+.preclass-note svg{width:22px;height:22px;flex:none;color:#74747b}
+@media(max-width:760px){body.registration-complete .hero-grid{padding:24px 0 34px}body.registration-complete .reg{padding:23px 17px 22px;border-radius:24px}.confirmed-event{flex-wrap:wrap;gap:10px;padding:13px}.confirmed-event #calendar-add{width:100%;margin-top:4px}.preclass-info{margin:24px 0}.preclass-watch{padding-top:22px}.preclass-topics>div{font-size:13px}.vsl-frame{border-radius:14px}.vsl-placeholder{gap:11px;padding:16px}.vsl-art{left:10px;top:9px}.vsl-art img{width:22px;height:22px}.vsl-art span{font-size:8px}.vsl-play-symbol{width:55px;height:55px}.vsl-play-symbol svg{width:23px;height:23px}.confirmation-intro{margin-bottom:21px}}
+
 </style>
 </head>
 <body>
@@ -120,11 +168,37 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 <p class="privacy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Private registration. No payment required.</p>
 </div>
 <div id="success" class="success" hidden tabindex="-1">
-<div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div>
-<span class="eyebrow" id="success-label">Registration complete</span><h2 id="success-title">You're registered.</h2>
-<p id="success-copy">Your registration has been received. Look out for event details and joining instructions by email.</p>
-<div class="success-meta"><strong>The Contractor Growth Masterclass</strong><span data-event-date>Tuesday, Dec. 22</span><span data-event-time>6:00 PM EST</span><span>Live on Google Meet</span></div>
-<a id="calendar-add" class="btn full ghost" hidden target="_blank" rel="noopener">Add to Google Calendar ↗</a>
+<div class="confirmation-intro">
+<div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
+<span class="eyebrow" id="success-label">Registration complete</span>
+<h2 id="success-title">Your seat is reserved.</h2>
+<p id="success-copy">You're registered for the Contractor Growth Masterclass. Save the date and watch the video below to see what we'll cover together.</p>
+</div>
+<div class="confirmed-event">
+<div class="confirmed-event-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
+<div class="confirmed-event-details"><strong>The Contractor Growth Masterclass</strong><span><span data-event-date>Tuesday, Dec. 22</span> · <span data-event-time>6:00 PM EST</span></span><span>60 minutes · Live on Google Meet · Free admission</span></div>
+<a id="calendar-add" class="btn ghost" hidden target="_blank" rel="noopener">Add to Calendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</div>
+<div class="preclass-info">
+<div class="preclass-info-heading"><span class="preclass-kicker"><span class="preclass-dot"></span> Before we go live</span><h3>Here's what we'll cover.</h3><p>Come ready to look at your business differently. We'll walk through a practical system for building a more predictable pipeline of high-ticket projects in 2027.</p></div>
+<div class="preclass-topics">
+<div><span class="topic-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span><span>How to generate exclusive homeowner inquiries for the projects you actually want.</span></div>
+<div><span class="topic-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span><span>How to qualify leads, follow up quickly and turn them into booked estimates.</span></div>
+<div><span class="topic-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span><span>How to evaluate the numbers using your average project value, margins and close rate.</span></div>
+</div>
+</div>
+<div class="preclass-watch">
+<div class="watch-label"><span class="watch-pill"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg> Watch before the masterclass</span></div>
+<h3>One quick message from Asher.</h3>
+<p>Watch this video before joining live so you know exactly what to expect and how to get the most out of the training.</p>
+<div class="vsl-frame" id="vsl-frame">
+<div class="vsl-placeholder" id="vsl-placeholder"><div class="vsl-art"><img src="https://assets.cdn.filesafe.space/bF1dT8IAVuvat84LkAVe/media/6a03b7c8f90b5bc73b099791.png" alt="" width="45" height="45"><span>IGNITE CO. / MASTERCLASS</span></div><div class="vsl-play-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M11 6.5 26 16 11 25.5z"/></svg></div><div class="vsl-placeholder-copy"><strong>What you'll learn on December 22</strong><span>Video coming soon</span></div></div>
+<!-- Set data-src to the final hosted MP4 URL to enable the video. -->
+<video id="masterclass-vsl" controls playsinline preload="metadata" data-src="" hidden aria-label="Masterclass welcome video from Asher Yanez"></video>
+<p id="vsl-error" class="vsl-error" hidden>The video is temporarily unavailable.</p>
+</div>
+<div class="preclass-note" id="preclass-email-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>Look out for the event details and joining instructions by email. Bring your questions for the live Q&amp;A.</span></div>
+</div>
 <button class="back" type="button" id="reset-preview" hidden>Try another preview registration</button>
 </div></div>
 </div></section>
@@ -252,17 +326,18 @@ function timeText(start){return new Intl.DateTimeFormat('en-US',{timeZone:'Ameri
 function updatePreviewNote(){ $('preview-note').hidden=open; }
 function syncEvent(data){config=data;if(data.start&&Number.isFinite(Date.parse(data.start))){document.querySelectorAll('[data-event-date]').forEach(function(el){el.textContent=dateText(data.start)});document.querySelectorAll('[data-event-time]').forEach(function(el){el.textContent=timeText(data.start)});}open=data.open===true&&!preview;status.hidden=true;updatePreviewNote();}
 if(!preview){fetch('/api/register',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(syncEvent).catch(function(){});}
+var vsl=$('masterclass-vsl');if(vsl.dataset.src.trim()){vsl.src=vsl.dataset.src.trim();vsl.hidden=false;$('vsl-placeholder').hidden=true;vsl.addEventListener('error',function(){$('vsl-error').hidden=false})}
 function showSuccess(demo){
- $('form-shell').hidden=true;$('success').hidden=false;$('success').focus({preventScroll:true});
+ $('form-shell').hidden=true;$('success').hidden=false;document.body.classList.add('registration-complete');$('success').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
  $('success-label').textContent=demo?'Preview complete':'Registration complete';
- $('success-title').textContent=demo?'Your preview is complete.':"You're registered.";
- $('success-copy').textContent=demo?'Your walkthrough is complete. No information was sent or saved.':'Your registration has been received. Look out for event details and joining instructions by email.';
- $('reset-preview').hidden=!demo;
+ $('success-title').textContent=demo?'Your preview is complete.':"Your seat is reserved.";
+ $('success-copy').textContent=demo?'Your walkthrough is complete. No information was sent or saved.':"You're registered for the Contractor Growth Masterclass. Save the date and watch the video below to see what we'll cover together.";
+ $('reset-preview').hidden=!demo;$('preclass-email-note').hidden=demo;
  var add=$('calendar-add');add.hidden=true;
  if(!demo&&config&&config.start&&config.end){
  var toDate=function(s){return new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z')};var params=new URLSearchParams({action:'TEMPLATE',text:'The Contractor Growth Masterclass | Ignite Co.',dates:toDate(config.start)+'/'+toDate(config.end),ctz:'America/New_York',details:'Live on Google Meet. Check your registration email for joining instructions.'});add.href='https://calendar.google.com/calendar/render?'+params.toString();add.hidden=false;}
 }
-$('reset-preview').addEventListener('click',function(){form.reset();$('success').hidden=true;$('form-shell').hidden=false;showStep(1)});
+$('reset-preview').addEventListener('click',function(){form.reset();$('success').hidden=true;$('form-shell').hidden=false;document.body.classList.remove('registration-complete');$('masterclass-vsl').pause();showStep(1);$('register').scrollIntoView({block:'start'})});
 form.addEventListener('submit',async function(e){e.preventDefault();if(busy)return;if(step!==3||advancing)return;if(!$('trade').value||!$('revenue').value){showStep(!$('trade').value?1:2);return}if(!validateWithin(two))return;if(!open){showSuccess(true);return}
 var d=Object.fromEntries(new FormData(form));d.consent=d.consent==='on';var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(key){if(q.has(key))d[key]=q.get(key).slice(0,250)});
 busy=true;$('back').disabled=true;var submit=$('submit');submit.disabled=true;var original=submit.innerHTML;submit.textContent='Reserving your seat…';sayError('');
