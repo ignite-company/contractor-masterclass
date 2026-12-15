@@ -4,7 +4,7 @@ const trades = new Set(['Interior remodeling','Roofing & siding','Decks, patios 
 const revenues = new Set(['Under $10,000','$10,000 – $19,999','$20,000 – $49,999','$50,000 – $99,999','$100,000+']);
 const clean = (v,n) => typeof v === 'string' ? v.trim().slice(0,n) : '';
 function eventConfig(){
- const candidate=process.env.MASTERCLASS_START || '2026-12-23T00:00:00.000Z';
+ const candidate=process.env.MASTERCLASS_START || '2026-12-22T23:00:00.000Z';
  const ts=Date.parse(candidate);
  const valid=Number.isFinite(ts);
  const start=valid?new Date(ts).toISOString():null;
