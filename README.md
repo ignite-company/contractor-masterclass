@@ -3,7 +3,7 @@
 A white, responsive landing page built with HTML, CSS and vanilla JavaScript. No build dependencies. Designed for Vercel with a serverless registration API.
 
 ## Preview
-Open index.html in a browser, or deploy to Vercel and visit /?preview=1. Preview mode runs both form steps and the confirmation screen without transmitting or storing contact details. When the endpoint is not configured, the page clearly shows that registration is not open.
+Open index.html in a browser, or deploy to Vercel and visit /?preview=1. Preview mode runs all three form steps and the confirmation screen without transmitting or storing contact details. When the endpoint is not configured, the page clearly shows that registration is not open.
 
 ## Activate a real masterclass
 1. Import ignite-company/contractor-masterclass into Vercel as an Other framework project (no build command).
@@ -16,6 +16,6 @@ Open index.html in a browser, or deploy to Vercel and visit /?preview=1. Preview
 5. Verify the real registration, persistence, confirmation email, reminder timing, calendar add link and deduplication with a controlled test before running ads.
 6. Configure a webinar-specific Meta event separately if desired. No marketing pixel has been installed and preview mode sends no ad events.
 
-The server validates required business and contact fields, requires email consent, does not request automated SMS consent, and forwards the investment readiness and qualification status to the registration workflow. Both investment answers can register for the educational event; the readiness field can be used to segment later sales follow-up. No leads are saved until an actual webhook is configured and accepts the submission. A webhook HTTP success is not independent proof of CRM persistence or confirmation email delivery; verify the workflow before launch.
+The server validates required business and contact fields, requires email consent, does not request automated SMS consent, and forwards trade and monthly revenue to the registration workflow. There is no minimum-investment question or investment-based gate. No leads are saved until an actual webhook is configured and accepts the submission. A webhook HTTP success is not independent proof of CRM persistence or confirmation email delivery; verify the workflow before launch.
 
 The page uses a temporary text/bolt brand mark and no fabricated testimonials, attendance figures or guarantees. Replace the mark with official brand assets and add approved case studies as needed.
